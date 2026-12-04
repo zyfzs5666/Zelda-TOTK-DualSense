@@ -23,6 +23,19 @@
 4. 进游戏时双击 **TotKDualSenseGame.exe**，首次选择游戏目录里的 **totk.exe**。启动器会记住路径。按住 Shift 打开启动器可换一个游戏路径。游戏与启动器应使用同一账户，以普通权限运行。
 5. 看到「游戏桥接运行中」后进入游戏。「武器与连招」「其他游戏触觉」「自适应扳机」可实时调参。建议先用默认值体验，再调整或导出备份。
 
+## 下载与使用
+
+1. **准备游戏。** 先安装 TotK Recomp `0.5.0+afae80c9`，按上游说明使用你合法取得的 `1.2.1` 游戏数据配置，并确认 `totk.exe` 能单独启动。本项目的 ZIP 只包含触觉工具。 [TotK Recomp](https://github.com/valentderah/totk-pc-recomp)
+2. **下载并解压。** 在 GitHub Release 的 **Assets** 中下载 `Zelda-TOTK-DualSense-1.0.0-rc.1-windows-x64.zip`，完整解压到一个文件夹。程序解压即可运行。旁边的 `.sha256` 文件可用于核对下载是否完整。 [下载页面](https://github.com/zyfzs5666/Zelda-TOTK-DualSense/releases/tag/v1.0.0-rc.1)
+3. **连接手柄并测试。** 用支持数据传输的 USB 线连接原装 DualSense。打开 `TotKDualSenseHaptics.exe`，在「概览」查看连接、电量和输出模式，并试触左右握把。
+4. **启动游戏。** 打开 `TotKDualSenseGame.exe`，首次运行时选中游戏安装目录里的 `totk.exe`。看到控制台显示「游戏桥接运行中」后即可游玩。启动器会记住路径，按住 Shift 打开启动器可重新选择。
+5. **调整反馈。** 在「武器与连招」「其他游戏触觉」和「自适应扳机」中调节强度。设置会自动保存，也可以在「配置管理」中导出备份。
+
+**系统与手柄。** 本候选版已在 Windows 11 x64 上验证启动与游戏接入。Windows 10 x64、蓝牙和 DualSense Edge 仍待实测。48 kHz 四声道 PCM 触觉需要 USB 连接和可用的 DualSense 播放设备。
+
+**常见问题。** 手柄离线时，先检查 USB 线是否支持数据传输，再退出可能接管手柄的 DS4Windows、DSX 或 Steam Input。若显示「HID 兼容」，请在 Windows 声音设置中检查 DualSense 播放设备是否启用，以及是否设为 48 kHz 四声道。游戏桥接失败时，先确认 `totk.exe` 能单独启动，再核对 Recomp 和游戏数据版本。
+
+
 ### 手柄、排查与卸载
 
 - **原装 DualSense + USB** 是目前有实机证据的组合。若显示 HID 兼容，请在 Windows 声音设置启用手柄播放设备，确认其混音格式为 48 kHz 四声道。游戏声音可继续由耳机或扬声器播放。
@@ -52,6 +65,16 @@ A native Windows haptics extension for TotK Recomp and Sony DualSense. Open the 
 3. Connect a standard Sony DualSense with a USB data cable. Double-click **TotKDualSenseHaptics.exe** to check the controller, output and battery in **Overview** and try both grips.
 4. Double-click **TotKDualSenseGame.exe** and select **totk.exe** from your Recomp installation. The launcher remembers your selection. Hold Shift while opening the launcher to choose a different copy. Run the game and launcher as the same Windows user with standard privileges.
 5. When the panel says **Game bridge active**, enter gameplay. Use **Weapons and combos**, **Game events** and **Adaptive triggers** to tune the effects. Save a profile backup from **Profiles**.
+
+## Download and play
+
+1. Install TotK Recomp `0.5.0+afae80c9` separately using your own legally obtained `1.2.1` game data. Confirm that `totk.exe` launches on its own. [TotK Recomp](https://github.com/valentderah/totk-pc-recomp)
+2. Download the Windows x64 ZIP from **Assets** and extract the whole archive into one folder. The `.sha256` file is optional and lets you verify the download. [Release downloads](https://github.com/zyfzs5666/Zelda-TOTK-DualSense/releases/tag/v1.0.0-rc.1)
+3. Connect a standard DualSense with a USB data cable. Open `TotKDualSenseHaptics.exe` to check the connection, battery and output mode, and test both grips.
+4. Open `TotKDualSenseGame.exe` and select `totk.exe` on first launch. Start playing once the panel shows **Game bridge active**. Hold Shift while opening the launcher to select a different game path.
+5. Tune your feedback in **Weapons and combos**, **Game events** and **Adaptive triggers**. Changes save automatically. Use **Profiles** to export a backup.
+
+Startup and game integration were verified on Windows 11 x64. Windows 10 x64, Bluetooth and DualSense Edge still need testing. Full 48 kHz quadraphonic PCM haptics require USB and an enabled DualSense playback device.
 
 ### Controllers, troubleshooting and removal
 
