@@ -1,0 +1,67 @@
+name: Windows builds
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANG64
+          update: true
+          install: mingw-w64-clang-x86_64-clang
+      - name: Build with warnings as errors
+        shell: msys2 {0}
+        run: |
+          export TOTK_DS5_CLANG="$(cygpath -wa "$MSYSTEM_PREFIX/bin/clang.exe")"
+          pwsh.exe -NoProfile -File build.ps1
+      - name: Run engine and compatibility tests
+        shell: pwsh
+        run: ./tests/test.ps1
+      - name: Package Windows x64
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.Substring(1) } else { "0.0.0-ci.$env:GITHUB_RUN_NUMBER" }
+          ./package.ps1 -Version $version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-2022
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+          path: release-assets
+      - name: Create release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -notmatch '^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') { throw "Invalid release tag" }
+          $arguments = @('release', 'create', $tag, '--verify-tag', '--title', $tag, '--notes-file', 'CHANGELOG.md')
+          if ($tag.Contains('-')) { $arguments += '--prerelease' }
+          $arguments += Get-ChildItem -LiteralPath release-assets -File | ForEach-Object FullName
+          & gh @arguments
+          if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }
