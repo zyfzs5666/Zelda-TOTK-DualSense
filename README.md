@@ -26,7 +26,7 @@
 ### 手柄、排查与卸载
 
 - **原装 DualSense + USB** 是目前有实机证据的组合。若显示 HID 兼容，请在 Windows 声音设置启用手柄播放设备，确认其混音格式为 48 kHz 四声道。游戏声音可继续由耳机或扬声器播放。
-- **蓝牙**可在 Windows「蓝牙和设备」中配对。长按 Create 和 PS，灯条闪烁后选择 Wireless Controller。蓝牙用 HID，USB PCM 需要数据线。蓝牙输出仍待硬件验收。
+- 应该仅能通过usb连接实现功能，未测试蓝牙连接下功能能否实现
 - **DualSense Edge** 具有设备识别代码，PCM、扳机和蓝牙仍待硬件验收。第三方兼容手柄不在支持范围内。
 - 手柄离线时换一根 USB 数据线，退出可能接管振动的 DS4Windows、DSX 或 Steam Input，再重新连接。桥接失败时核对游戏版本，直接运行游戏确认其依赖可用，然后退出游戏并重新打开启动器。
 - 软件通过本机游戏进程加载桥接 DLL，使用 ZIP 形式提供，尚未签名。故障排查及未验证矩阵见下方链接。
@@ -56,7 +56,7 @@ A native Windows haptics extension for TotK Recomp and Sony DualSense. Open the 
 ### Controllers, troubleshooting and removal
 
 - **Standard DualSense over USB** has hardware evidence. If you see HID fallback, enable the controller playback device in Windows and check that its mix format is 48 kHz quadraphonic. You can leave game audio on your speakers or headphones.
-- **Bluetooth** pairing is available in Windows Bluetooth settings. Hold Create and PS until the light bar blinks, then select Wireless Controller. Bluetooth uses HID and still needs hardware validation. USB PCM requires a data cable.
+- The functionality currently appears to be achievable only via a USB connection. Whether it works over Bluetooth has not yet been tested.
 - **DualSense Edge** has device detection code. PCM, triggers and Bluetooth are pending hardware validation. Third-party pads fall outside the support scope.
 - If the controller stays offline, try a USB data cable and exit any app managing vibration, such as DS4Windows, DSX or Steam Input. If the bridge fails, verify the game version, run the game directly to check its dependencies, then quit it and reopen the launcher.
 - The launcher loads its bridge DLL into the local game process. Release builds are unsigned. See the support matrix for unverified scenarios.
